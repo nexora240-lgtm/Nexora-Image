@@ -1,371 +1,371 @@
+
+
+
 <!-- Ultimate Game Stash file--> 
 <!-- For the regularly updating doc go to https://docs.google.com/document/d/1_FmH3BlSBQI7FGgAQL59-ZPe8eCxs35wel6JUyVaG8Q/ -->
+	
 
-<!doctype html>
-<html lang="en">
+  <html lang=en-us><!-- ######################### HEAD ############################# -->
+  <base href="https://cdn.jsdelivr.net/gh/bubbls/UGS-Assets@main/Endacopia/">
+  <head>
+    <title>Adventure Game Studio</title>
+    <meta charset=utf-8>
+    <meta content="text/html; charset=utf-8" http-equiv=Content-Type>
+    <meta content=#000000 name=theme-color>
+    <meta content=yes name=apple-mobile-web-app-capable> 
+    <meta content=black name=apple-mobile-web-app-status-bar-style>
+    <style>
+      body {
+        font-family: arial;
+        margin: 0;
+        padding: 0;
+        background-color: #000;
+      }
 
-<head>
-	<base href="https://cdn.jsdelivr.net/gh/genizy/monkey-mart-mobile@89836e4c54e87739ace84f6fe801b423185cc51d/">
-	<meta charset="utf-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-	<meta name="robots" content="noindex, nofollow">
-	<meta name="viewport"
-		content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, minimal-ui, shrink-to-fit=no">
-	<meta name="apple-mobile-web-app-capable" content="yes">
-	<!-- The above 4 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-	<title>Monkey Mart</title>
-	<style type="text/css">
-		/* Disable user selection to avoid strange bug in Chrome on Windows:
-	* Selecting a text outside the canvas, then clicking+draging would
-	* drag the selected text but block mouse down/up events to the engine.
-	*/
-		body {
+      .emscripten {
+        padding-right: 0;
+        margin-left: auto;
+        margin-right: auto;
+        display: block
+      }
 
-			position: fixed;
-			/* Prevent overscroll */
+      div.emscripten {
+        text-align: center
+      }
 
-			margin: 0;
-			padding: 0;
-		}
+      div.emscripten_border {
+        border: 1px solid #000
+      }
 
-		.canvas-app-container {
-			width: 100%;
-			height: 100%;
-			position: absolute;
-			align-items: center;
-			justify-content: center;
-			overflow: hidden;
-		}
+      canvas.emscripten {
+        position: absolute;
+        top: 0;
+        left: 0;
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        display: block;
+        min-height: 180px;
+        min-width: 320px;
+        border: 0 none;
+        background-color: #000;
+        z-index: 1
+      }
 
-		.canvas-app-container:-webkit-full-screen {
-			/* Auto width and height in Safari/Chrome fullscreen. */
-			width: auto;
-			height: auto;
-		}
+      #textmsgs {
+        font-family: 'Lucida Console', Monaco, monospace;
+        font-size: 200%;
+        left: 50%;
+        top: 50%;
+        -ms-transform: translate(-50%, -50%);
+        -webkit-transform: translate(-50%, -50%);
+        transform: translate(-50%, -50%);
+        text-align: center;
+        margin: auto;
+        position: absolute;
+        overflow: hidden;
+        color: #787878;
+        z-index: 1000
+      }
 
-		#canvas {
-			outline: none;
-			border: 0;
-			width: 100%;
-			vertical-align: bottom;
-		}
+      @-webkit-keyframes levitate {
+        0% {
+          transform: translate(-50%, 0)
+        }
 
-		#canvas-container {
-			position: relative;
-		}
+        50% {
+          transform: translate(-50%, -50%)
+        }
 
-		canvas:focus,
-		canvas:active {
-			outline: none;
-			border: 0;
-			ie-dummy: expression(hideFocus=true);
-			-moz-outline-style: none;
-		}
+        100% {
+          transform: translate(-50%, 0)
+        }
+      }
 
-		div {
-			-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
-			-webkit-touch-callout: none;
-			-webkit-user-select: none;
-			-khtml-user-select: none;
-			-moz-user-select: none;
-			-ms-user-select: none;
-			user-select: none;
-		}
+      @-moz-keyframes levitate {
+        0% {
+          transform: translate(-50%, 0)
+        }
 
-		.banner-styleBottom {
-			margin: 0 auto;
-			position: fixed;
-			bottom: 0;
-			display: block;
-			left: 50%;
-			transform: translateX(-50%);
-		}
+        50% {
+          transform: translate(-50%, -50%)
+        }
 
-		.banner-styleTop {
-			margin: 0 auto;
-			position: fixed;
-			top: 0;
-			display: block;
-			left: 50%;
-			transform: translateX(-50%);
-		}
+        100% {
+          transform: translate(-50%, 0)
+        }
+      }
 
-		.canvas-app-progress {
-			position: absolute;
-			background-color: #0A8A40;
-			height: 30px;
-			margin-top: -30px;
-			width: 100%;
-		}
+      @-o-keyframes levitate {
+        0% {
+          transform: translate(-50%, 0)
+        }
 
-		.canvas-app-progress-bar {
-			font-size: 12px;
-			height: 30px;
-			color: rgb(255, 255, 255);
-			background-color: #FFE333;
-			text-align: center;
-			line-height: 20px;
-		}
+        50% {
+          transform: translate(-50%, -50%)
+        }
 
+        100% {
+          transform: translate(-50%, 0)
+        }
+      }
 
-		.link,
-		.button {
-			font-family: sans-serif;
-			font-size: 14px;
-			font-weight: normal;
-			font-style: normal;
-			font-stretch: normal;
-			line-height: normal;
-			letter-spacing: 0px;
-			padding-top: 12px;
-		}
+      @keyframes levitate {
+        0% {
+          transform: translate(-50%, 0)
+        }
 
-		.buttons-background {
-			background-color: #ffffff;
-			width: 100%;
-			height: 42px;
-		}
+        50% {
+          transform: translate(-50%, -50%)
+        }
 
-		body {
-			background-color: #ffffff;
-		}
+        100% {
+          transform: translate(-50%, 0)
+        }
+      }
 
-		.canvas-app-container {
-			background: #00BB61;
-			/* background: -moz-linear-gradient(-45deg, rgba(250,252,255,1) 0%, rgba(250,252,255,1) 50%, rgba(245,249,255,1) 50%, rgba(245,249,255,1) 100%);
-		background: -webkit-gradient(left top, right bottom, color-stop(0%, rgba(250,252,255,1)), color-stop(50%, rgba(250,252,255,1)), color-stop(50%, rgba(245,249,255,1)), color-stop(100%, rgba(245,249,255,1)));
-		background: -webkit-linear-gradient(-45deg, rgba(250,252,255,1) 0%, rgba(250,252,255,1) 50%, rgba(245,249,255,1) 50%, rgba(245,249,255,1) 100%);
-		background: -o-linear-gradient(-45deg, rgba(250,252,255,1) 0%, rgba(250,252,255,1) 50%, rgba(245,249,255,1) 50%, rgba(245,249,255,1) 100%);
-		background: -ms-linear-gradient(-45deg, rgba(250,252,255,1) 0%, rgba(250,252,255,1) 50%, rgba(245,249,255,1) 50%, rgba(245,249,255,1) 100%);
-		background: linear-gradient(135deg, rgba(250,252,255,1) 0%, rgba(250,252,255,1) 50%, rgba(245,249,255,1) 50%, rgba(245,249,255,1) 100%);
-		filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#fafcff', endColorstr='#f5f9ff', GradientType=1 ); */
-		}
+      @-webkit-keyframes rotation {
+        0% {
+          transform: rotate(-30deg)
+        }
 
-		.canvas-app-canvas {
-			background-repeat: no-repeat;
-			background-position: center;
+        50% {
+          transform: rotate(30deg)
+        }
 
-			background-position: top;
-			background-size: cover;
-			background-image: url("bg_loading.png");
+        100% {
+          transform: rotate(-30deg)
+        }
+      }
 
+      @-moz-keyframes rotation {
+        0% {
+          transform: rotate(-30deg)
+        }
 
-		}
-	</style>
-	<script src="patch/js/poki-sdk.js"></script>
-</head>
+        50% {
+          transform: rotate(30deg)
+        }
 
-<body>
-	<div id="app-container" class="canvas-app-container">
-		<div id="canvas-container" class="canvas-app-canvas-container">
-			<canvas id="canvas" class="canvas-app-canvas" tabindex="1" width="960" height="640"></canvas>
-		</div>
-		<div class="buttons-background">
-		</div>
-		<!-- center and anchor to bottom of page -->
-		<div id="progress-bar-root" style="position: absolute; bottom: 16%; left: 50%; visibility: hidden; z-index: 4;">
-			<!-- <div id="progress-bar-text"> -->
-			<img id="progress-bar-bg" src="load_bar_bg.png">
-			<img id="progress-bar-fg" src="load_bar_fg.png" style="position:absolute; clip: rect(0px,0px,0px,0px);">
-		</div>
-	</div>
-	<!-- -->
-	<!-- <div id="bannerTop" class="banner-styleTop"></div> -->
-	<!-- <div id="bannerBottom" class="banner-styleBottom"></div> -->
-	<!-- -->
-	<script id="engine-loader" type="text/javascript" src="dmloader.js"></script>
-	<!-- -->
-	<script id="engine-setup" type="text/javascript">
-		var extra_params = {
-			archive_location_filter: function (path) {
-				return ("archive" + path + "");
-			},
-			engine_arguments: ["--verify-graphics-calls=false",],
-			custom_heap_size: 134217728,
-			full_screen_container: "#canvas-container",
-			disable_context_menu: true
-		}
+        100% {
+          transform: rotate(-30deg)
+        }
+      }
 
-		Module['INITIAL_MEMORY'] = extra_params.custom_heap_size;
+      @-o-keyframes rotation {
+        0% {
+          transform: rotate(-30deg)
+        }
 
-		Module['onRuntimeInitialized'] = function () {
-			Module.runApp("canvas", extra_params);
-		};
+        50% {
+          transform: rotate(30deg)
+        }
 
-		Module["locateFile"] = function (path, scriptDirectory) {
-			// dmengine*.wasm is hardcoded in the built JS loader for WASM,
-			// we need to replace it here with the correct project name.
-			if (path == "dmengine.wasm" || path == "dmengine_release.wasm" || path == "dmengine_headless.wasm") {
-				path = "MonkeyMart.wasm";
-			}
-			return scriptDirectory + path;
-		};
+        100% {
+          transform: rotate(-30deg)
+        }
+      }
 
-		var is_iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-		var buttonHeight = 0;
-		var prevInnerWidth = -1;
-		var prevInnerHeight = -1;
+      @keyframes rotation {
+        0% {
+          transform: rotate(-30deg)
+        }
 
+        50% {
+          transform: rotate(30deg)
+        }
 
-		function resize_game_canvas() {
-			// Hack for iOS when exit from Fullscreen mode
-			if (is_iOS) {
-				window.scrollTo(0, 0);
-			}
+        100% {
+          transform: rotate(-30deg)
+        }
+      }
 
-			var app_container = document.getElementById('app-container');
-			var game_canvas = document.getElementById('canvas');
-			var progress_bar_root = document.getElementById('progress-bar-root');
-			var progress_bar_fg = document.getElementById('progress-bar-fg');
-			var progress_bar_bg = document.getElementById('progress-bar-bg');
-			var innerWidth = window.innerWidth;
-			var innerHeight = window.innerHeight - buttonHeight;
-			if (prevInnerWidth == innerWidth && prevInnerHeight == innerHeight) {
-				return;
-			}
-			prevInnerWidth = innerWidth;
-			prevInnerHeight = innerHeight;
-			var width = 960;
-			var height = 640;
-			var targetRatio = width / height;
-			var actualRatio = innerWidth / innerHeight;
+      .bluecup {
+        background-image: url("data:image/svg+xml,%3Csvg width='96' height='64' viewBox='0 0 12 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cg shape-rendering='crispEdges'%3E%3Crect style='fill:%23fff%3Bfill-rule:evenodd' width='10' height='7'/%3E%3Crect style='fill:%23fff' width='12' height='5' y='1'/%3E%3Crect style='fill:%23fff' width='8' height='8' x='1'/%3E%3Crect style='fill:%232a7fff' width='8' height='5' x='1' y='1'/%3E%3Crect style='fill:%232a7fff' width='6' height='1' x='2' y='6'/%3E%3Crect style='fill:%232a7fff' width='2' height='3' x='9' y='2'/%3E%3Crect style='fill:%23fff' width='1' height='1' x='9' y='3'/%3E%3Crect style='fill:%230000d4' width='6' height='3' x='2' y='2'/%3E%3Crect style='fill:%230000d4' width='4' height='1' x='3' y='5'/%3E%3Crect style='fill:%23fff' width='6' height='1' x='2' y='1'/%3E%3C/g%3E%3C/svg%3E");
+        left: 50%;
+        top: 64%;
+        width: 96px;
+        height: 64px;
+        margin: 0 auto;
+        position: absolute;
+        z-index: 1000;
+        transform: translate(-50%, 0)
+      }
 
+      .bluecup.rotate {
+        -webkit-animation: rotation 1s ease-in-out infinite;
+        -moz-animation: rotation 1s ease-in-out infinite;
+        -o-animation: rotation 1s ease-in-out infinite;
+        animation: rotation 1s ease-in-out infinite
+      }
 
-			//Stretch
-			width = innerWidth;
-			height = innerHeight;
+      .bluecup.levitate {
+        -webkit-animation: levitate 4s ease-in-out infinite;
+        -moz-animation: levitate 4s ease-in-out infinite;
+        -o-animation: levitate 4s ease-in-out infinite;
+        animation: levitate 4s ease-in-out infinite
+      }
 
+      #status {
+        display: inline-block;
+        vertical-align: top;
+        margin-top: 30px;
+        margin-left: 20px;
+        font-weight: 700;
+        color: #787878
+      }
 
+      #controls {
+        font-family: 'Lucida Console', Monaco, monospace;
+        font-size: 200%;
+        left: 50%;
+        top: 10%;
+        -ms-transform: translate(-50%, -50%);
+        -webkit-transform: translate(-50%, -50%);
+        transform: translate(-50%, -50%);
+        text-align: center;
+        margin: auto;
+        position: absolute;
+        overflow: hidden;
+        color: #787878;
+        z-index: 100
+      }
+    </style>
+  </head><!-- ######################### BODY ############################# -->
 
-			app_container.style.width = width + "px";
-			app_container.style.height = height + buttonHeight + "px";
-			game_canvas.width = width;
-			game_canvas.height = height;
+  <body>
+    <div class="bluecup rotate" id=bcup></div>
+    <div class=emscripten id=status>Downloading...</div><span hidden id=controls><span><input id=agsgamepkgid type=file accept=*/* multiple name=agsgamepkg onchange=agsAttachFileInput(this)><label for=agsgamepkgid>Select the .ags game and files.</label></span><span hidden><input id=resize type=checkbox checked>Resize canvas</span><span hidden><input id=pointerLock type=checkbox checked>Lock/hide mouse pointer</span></span>
+    <div class=emscripten></div>
+    <div class=emscripten_border><canvas class=emscripten id=canvas oncontextmenu=event.preventDefault() tabindex=-1></canvas></div>
+    <div id=textmsgs></div>
+    <script>
+      window.fileMergerConfig = {
+        files: [
+          { name: 'Endacopia.ags', parts: 5},
+        ],
+        basePath: '',
+        debug: true
+      };  
+      </script>
+    <script src="https://cdn.jsdelivr.net/gh/bubbls/UGS-Assets@main/merge.js"></script>
+    <script src=my_game_files.js></script>
+    <script>
+      window.onload = function() {
+        window.focus()
+      }, window.onclick = function() {
+        window.focus()
+      };
+      var ctrlsElement = document.getElementById("controls");
 
-			// progress bar
-			var bar_h = width < height ? width : height;
-			progress_bar_bg.width = Math.min(Math.ceil(bar_h * 0.06 * 300 / 24), width * 0.8);
+      function writeMsgOnCanvas(e) {
+        document.getElementById("textmsgs").innerHTML = e
+      }
 
-			progress_bar_bg.style.marginLeft = - progress_bar_bg.width / 2 + "px";
-			progress_bar_fg.width = Math.ceil(progress_bar_bg.width * 1);
+      function hideAll() {
+        ctrlsElement.hidden = !0, ctrlsElement.style.display = "none", bcupElement.hidden = !0, bcupElement.style.display = "none", writeMsgOnCanvas("")
+      }
+      var file_being_loaded = "",
+        fileresulthere = {},
+        file_read_count = 0,
+        file_total_count = 1,
+        game_file = "";
 
-			progress_bar_fg.style.marginTop = (progress_bar_bg.width * 0) * (0) / 2 + "px";
-			progress_bar_fg.style.marginLeft = -progress_bar_bg.width / 2 - progress_bar_fg.width / 2 + "px";
+      function doPostRun() {
+        if ("undefined" != typeof gamefiles) {
+          file_total_count = gamefiles.length;
+          for (var e = 0; e < file_total_count; e++)
+            if ("winsetup.exe" != gamefiles[e] && (gamefiles[e].endsWith(".exe") || gamefiles[e].endsWith(".ags"))) {
+              game_file = gamefiles[e];
+              break
+            } bcupElement.className = "bluecup levitate", bcupElement.hidden = !1,
+            function e(n) {
+              file_being_loaded = n, writeMsgOnCanvas("loading " + n + "...");
+              var l = new XMLHttpRequest;
+              l.open("GET", n, !0), l.responseType = "arraybuffer", l.onprogress = function(e) {
+                e.lengthComputable && writeMsgOnCanvas("loading " + file_being_loaded + " " + Math.round(e.loaded / e.total * 100) + "% ...")
+              }, l.onload = function(n) {
+                var i = l.response;
+                if (i) {
+                  var t = new Uint8Array(i);
+                  Module.FS_createDataFile("/", gamefiles[file_read_count], t, !0, !0, !0), (file_read_count += 1) == file_total_count ? (hideAll(), Module.callMain(["/" + game_file, "--windowed"])) : e(gamefiles[file_read_count])
+                }
+              }, l.send(null)
+            }(gamefiles[0])
+        }
+      }
 
-			// progress_bar_text.style.fontSize = Math.ceil(bar_h * 0.10) + "px";
-			progress_bar_root.style.bottom = Math.ceil(height * 0.08 + buttonHeight) + "px";
-		}
-		resize_game_canvas();
-		window.addEventListener('resize', resize_game_canvas, false);
-		window.addEventListener('orientationchange', resize_game_canvas, false);
-		// window.addEventListener('wheel', e => e.preventDefault(), { passive: false });
-		window.addEventListener("keydown", function (e) {
-			if ([32, 37, 38, 39, 40].indexOf(e.keyCode) > -1) {
-				e.preventDefault();
-			}
-		}, false);
-		window.addEventListener('focus', resize_game_canvas, false);
+      function agsAttachFileInput(e) {
+        if ("undefined" == typeof gamefiles && 0 != e.files.length) {
+          file_total_count = e.files.length;
+          for (var n = 0; n < file_total_count; n++)
+            if ("winsetup.exe" != e.files[n].name && (e.files[n].name.endsWith(".exe") || e.files[n].name.endsWith(".ags"))) {
+              game_file = e.files[n];
+              break
+            } file_read_count = 0, 0 == file_reader_fr && (file_reader_fr = new FileReader), file_reader_fr.onload = function() {
+            fileresulthere = file_reader_fr.result;
+            var n = new Uint8Array(fileresulthere);
+            Module.FS_createDataFile("/", e.files[file_read_count].name, n, !0, !0, !0), (file_read_count += 1) == file_total_count ? (hideAll(), Module.callMain(["/" + game_file.name, "--windowed"])) : file_reader_fr.readAsArrayBuffer(e.files[file_read_count])
+          }, file_reader_fr.readAsArrayBuffer(e.files[0])
+        }
+      }
+      file_read_count = 0, "undefined" == typeof gamefiles && (file_reader_fr = 0, ctrlsElement.hidden = !1), window.addEventListener("orientationchange", (function() {
+        window.dispatchEvent(new Event("resize"))
+      }), !1)
+    </script>
+    <script>
+      function getPrettyTime() {
+        var t = new Date;
 
-		// 
-		// HashSHA1 implementation
-		!function () { var r = function (r) { for (var n = "", t = 7; t >= 0; t--)n += "0123456789abcdef".charAt(r >> 4 * t & 15); return n }, n = function (r, n) { var t = (65535 & r) + (65535 & n); return (r >> 16) + (n >> 16) + (t >> 16) << 16 | 65535 & t }, e = function (r, n) { return r << n | r >>> 32 - n }, o = function (r, n, t, e) { return r < 20 ? n & t | ~n & e : r < 40 ? n ^ t ^ e : r < 60 ? n & t | n & e | t & e : n ^ t ^ e }, u = function (r) { return r < 20 ? 1518500249 : r < 40 ? 1859775393 : r < 60 ? -1894007588 : -899497514 }; window._HashSHA1 = function (f) { for (var a = function (r) { for (var n = 1 + (r.length + 8 >> 6), t = new Array(16 * n), e = 0; e < 16 * n; e++)t[e] = 0; for (e = 0; e < r.length; e++)t[e >> 2] |= r.charCodeAt(e) << 24 - e % 4 * 8; return t[e >> 2] |= 128 << 24 - e % 4 * 8, t[16 * n - 1] = 8 * r.length, t }(f), c = new Array(80), i = 1732584193, h = -271733879, v = -1732584194, A = 271733878, g = -1009589776, l = 0; l < a.length; l += 16) { for (var w = i, d = h, y = v, H = A, b = g, s = 0; s < 80; s++)c[s] = s < 16 ? a[l + s] : e(c[s - 3] ^ c[s - 8] ^ c[s - 14] ^ c[s - 16], 1), t = n(n(e(i, 5), o(s, h, v, A)), n(n(g, c[s]), u(s))), g = A, A = v, v = e(h, 30), h = i, i = t; i = n(i, w), h = n(h, d), v = n(v, y), A = n(A, H), g = n(g, b) } return r(i) + r(h) + r(v) + r(A) + r(g) } }();
-		// 
+        function e(t, e) {
+          for (; t.toString().length < e;) t = "0" + t;
+          return t
+        }
+        return e(t.getHours(), 2) + ":" + e(t.getMinutes(), 2) + ":" + e(t.getSeconds(), 2) + ":" + e(t.getMilliseconds(), 3)
+      }
+      var statusElement = document.getElementById("status"),
+        bcupElement = document.getElementById("bcup"),
+        Module = {
+          arguments: [],
+          preRun: [],
+          postRun: [doPostRun],
+          print: function(t) {
+            arguments.length > 1 && (t = Array.prototype.slice.call(arguments).join(" "));
+            var e = getPrettyTime() + ": " + t;
+            console.log(e)
+          },
+          printErr: function(t) {
+            arguments.length > 1 && (t = Array.prototype.slice.call(arguments).join(" ")), console.error(t)
+          },
+          canvas: function() {
+            var t = document.getElementById("canvas");
+            return window.addEventListener("resize", (function(t) {}), !0), t.addEventListener("webglcontextlost", (function(t) {
+              alert("WebGL context lost. You will need to reload the page."), t.preventDefault()
+            }), !1), t
+          }(),
+          setStatus: function(t) {
+            if (Module.setStatus.last || (Module.setStatus.last = {
+                time: Date.now(),
+                text: ""
+              }), t !== Module.setStatus.last.text) {
+              var e = t.match(/([^(]+)\((\d+(\.\d+)?)\/(\d+)\)/),
+                n = Date.now();
+              writeMsgOnCanvas(t), e && n - Module.setStatus.last.time < 30 || (Module.setStatus.last.time = n, Module.setStatus.last.text = t, e && (t = e[1]), statusElement.innerHTML = t)
+            }
+          },
+          totalDependencies: 0,
+          monitorRunDependencies: function(t) {
+            bcupElement.hidden = !t, this.totalDependencies = Math.max(this.totalDependencies, t), Module.setStatus(t ? "Preparing... (" + (this.totalDependencies - t) + "/" + this.totalDependencies + ")" : "All downloads complete.")
+          }
+        };
+      Module.setStatus("Downloading..."), window.onerror = function(t) {
+        statusElement.style["z-index"] = 1001, Module.setStatus("Exception thrown, see JavaScript console"), bcupElement.style.display = "none", Module.setStatus = function(t) {
+          t && Module.printErr("[post-exception status] " + t)
+        }
+      }
+    </script>
+    <script src=ags.js async></script>
+  </body>
 
-		var old_preloadAndCallMain = Module._preloadAndCallMain;
-		Module._preloadAndCallMain = function () {
-			// 
-			// Delete all LiveUpdate files stored in IDBFS
-			var dir = DMSYS.GetUserPersistentDataRoot();
-			var resDir = _HashSHA1("MonkeyMart");
-			try {
-				FS.unlink(dir + "/." + resDir + "/liveupdate.arcd");
-			} catch (e) { }
-			try {
-				FS.unlink(dir + "/." + resDir + "/liveupdate.arci");
-			} catch (e) { }
-			try {
-				FS.unlink(dir + "/." + resDir + "/liveupdate.arci.tmp");
-			} catch (e) { }
-			try {
-				FS.unlink(dir + "/." + resDir + "/liveupdate.mounts");
-			} catch (e) { }
-			// 
-
-			if (Module._archiveLoaded) {
-				// 
-			}
-			old_preloadAndCallMain();
-		};
-	</script>
-	<script id="engine-start" type="text/javascript">
-		var currentPercentage = 0
-
-		Progress.updateProgress = function (percentage) {
-			Progress.notifyListeners(percentage);
-			if (currentPercentage > percentage) {
-				percentage = currentPercentage
-			}
-			currentPercentage = percentage
-			// var progress_bar_text = document.getElementById('progress-bar-text');
-			// progress_bar_text.innerHTML  = "<b>" +  Math.ceil(percentage) + "%</b>";
-
-			var fg = document.getElementById('progress-bar-fg');
-			fg.style.clip = "rect(0px," + fg.width * percentage / 100 + "px," + fg.height + "px," + "0px)"
-
-			if (isNaN(percentage)) {
-				var progress_bar_root = document.getElementById('progress-bar-root');
-				progress_bar_root.style.visibility = "hidden";
-			}
-		};
-		Progress.addProgress = function () {
-			var progress_bar_root = document.getElementById('progress-bar-root');
-			progress_bar_root.style.visibility = "visible"
-		}
-		Progress.removeProgress = function () {
-			var progress_bar_root = document.getElementById('progress-bar-root');
-			progress_bar_root.style.visibility = "hidden";
-			// Remove any background/splash image that was set in runApp().
-			// Workaround for Safari bug DEF-3061.
-			Module.canvas.style.background = "";
-		}
-
-		EngineLoader.stream_wasm = "false" === "true";
-		EngineLoader.load("canvas", "MonkeyMart");
-	</script>
-	<script type="text/javascript">
-		function poki_showBanner(vBanner) {
-			PokiSDK.displayAd(document.getElementById(vBanner), '320x50');
-		}
-
-		function poki_showBigBanner(vBanner) {
-			PokiSDK.displayAd(document.getElementById(vBanner), '728x90');
-		}
-
-		function poki_hideBanner(vBanner) {
-			PokiSDK.destroyAd(document.getElementById(vBanner));
-		}
-	</script>
-	<script id="poki-sdk-setup" type="text/javascript">
-		PokiSDK.gameLoadingStart();
-		var data = {};
-		var isLoadFinished = false;
-		Progress.addListener(function (percentage) {
-			data.percentageDone = percentage / 100;
-			if (!isLoadFinished)
-				PokiSDK.gameLoadingProgress(data);
-			if (percentage == 100 && !isLoadFinished) {
-				PokiSDK.gameLoadingFinished();
-				isLoadFinished = true;
-			}
-		});
-		Module['onRuntimeInitialized'] = function () {
-			PokiSDK.init().then(() => {
-				Module.runApp("canvas", extra_params);
-			}).catch(() => {
-				Module.runApp("canvas", extra_params);
-			});
-		};
-	</script>
-    <script type="text/javascript" src="GameAnalytics.js"></script>
-</body>
-</html>
+  </html>

@@ -1,8 +1,107 @@
+<!DOCTYPE html>
+
 
 
 <!-- Ultimate Game Stash file--> 
 <!-- For the regularly updating doc go to https://docs.google.com/document/d/1_FmH3BlSBQI7FGgAQL59-ZPe8eCxs35wel6JUyVaG8Q/ -->
 
 
+<html lang="en-us">
+<head>
+  <base href="https://cdn.jsdelivr.net/gh/bubbls/UGS-Assets@main/escaperoad2city/">
+  <meta charset="utf-8" />
+  <title>Escape Road</title>
+  <style>
+    html, body { background: #000; width: 100%; height: 100%; overflow: hidden; padding: 0; margin: 0; }
+    #gameContainer { position: absolute; }
+    #gameContainer canvas { position: absolute; }
+  </style>
+</head>
+<body>
 
-<!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8" /> <meta http-equiv="x-ua-compatible" content="ie=edge"> <meta name="viewport" content="initial-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no" /> <title>Moto X3M 5 Pool Party</title> <script async src="https://www.googletagmanager.com/gtag/js?id=G-MENBM6GSNY"></script><script>function gtag(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],gtag("js",new Date),gtag("config","G-MENBM6GSNY")</script> <link rel="stylesheet" href="https://649025137-174029463385024710.preview.editmysite.com/uploads/b/139890129-767696982876512205/files/assets/css/app.css" type="text/css" /> <title>Moto X3M 5 Pool Party</title> </head> <body> <div id="content"></div> <div id="orientation"></div> <div id="loader">Loading ...</div> <script type="text/javascript" src="https://imasdk.googleapis.com/js/sdkloader/ima3.js"></script> <script type="text/javascript" src="https://649025137-174029463385024710.preview.editmysite.com/uploads/b/139890129-767696982876512205/files/assets/lib/nape.min.js"> var nape ="nape.min.js"; </script> <script type="text/javascript" src="https://649025137-174029463385024710.preview.editmysite.com/uploads/b/139890129-767696982876512205/files/assets/lib/jquery-3.1.1.min.js"></script> <script type="text/javascript" src="https://649025137-174029463385024710.preview.editmysite.com/uploads/b/139890129-767696982876512205/files/assets/lib/easeljs-0.8.2.combined.js"></script> <script type="text/javascript" src="https://649025137-174029463385024710.preview.editmysite.com/uploads/b/139890129-767696982876512205/files/assets/lib/bluebird.min.js"></script> <script type="text/javascript" src="https://649025137-174029463385024710.preview.editmysite.com/uploads/b/139890129-767696982876512205/files/assets/lib/phaser.min.js"></script> <script type="text/javascript" src="https://649025137-174029463385024710.preview.editmysite.com/uploads/b/139890129-767696982876512205/files/assets/lib/phaser-cachebuster.min.js"></script> <script type="text/javascript" src="https://649025137-174029463385024710.preview.editmysite.com/uploads/b/139890129-767696982876512205/files/assets/lib/phaser-super-storage.min.js"></script> <script type="text/javascript" src="https://649025137-174029463385024710.preview.editmysite.com/uploads/b/139890129-767696982876512205/files/assets/lib/dragonBones.min.js"></script> <script type="text/javascript"> var notIE11 = (typeof(Event) ==='function'); window.SDK_OPTIONS = { gameId: "mim4uot21hygwai6uek2u1t2ovb3lkzd", onEvent: function(event) { switch (event.name) { case "SDK_GAME_START": // advertisement done, resume game logic and unmute audio var event; if (notIE11){ event = new Event("SDK_GAME_START"); }else{ event = document.createEvent('Event'); event.initEvent('SDK_GAME_START', true, true); } document.getElementById("content").dispatchEvent(event); break; case "SDK_GAME_PAUSE": // pause game logic / mute audio var event; if (notIE11){ event = new Event("SDK_GAME_PAUSE"); }else{ event = document.createEvent('Event'); event.initEvent('SDK_GAME_PAUSE', true, true); } document.getElementById("content").dispatchEvent(event); break; case "SDK_READY": // this event is triggered when your user doesn't want personalised targeting of ads and such console.log("SDK_READY"); break; } }, }; (function (a, b, c) { var d = a.getElementsByTagName(b)[0]; a.getElementById(c) || (a = a.createElement(b), a.id = c, a.src ="https://cdn.jsdelivr.net/gh/st39/sdk@main/sdk.js", d.parentNode.insertBefore(a, d)) })(document, "script", "gamemonetize-sdk"); </script> <script type="text/javascript" src="https://649025137-174029463385024710.preview.editmysite.com/uploads/b/139890129-767696982876512205/files/motox3m5.min.js">
+  <script id="gmsoft-jssdk" src="gmsoftsdk_v5.js"></script>
+
+  <div id="gameContainer" style="display:none;">
+    <canvas id="unity-canvas"></canvas>
+  </div>
+
+  <div id="loadingBar" style="color:white; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); font-family:Arial;">
+    loading... <span id="pct">0%</span>
+  </div>
+<script>
+  function firebaseLogEvent(event_name) {
+    console.log('firebaseLogEvent (stubbed):', event_name);
+  }
+  function firebaseLogEventParameter(event_name, event_param) {
+    console.log('firebaseLogEventParameter (stubbed):', event_name, event_param);
+  }
+  function firebaseSetUserProperties(props) {
+    console.log('firebaseSetUserProperties (stubbed):', props);
+  }
+</script>
+       //script>
+      window.fileMergerConfig = {
+        files: [
+          { name: 'escape-road-city-2-v25022604.data.unityweb', parts: 2 },
+        ],
+        basePath: 'Build/',
+        debug: true
+      };
+    script>
+
+    //cript src="https://cdn.jsdelivr.net/gh/bubbls/UGS-Assets@main/merge.js"></script>
+  <script>
+    var canvas = document.getElementById("unity-canvas");
+    var container = document.getElementById("gameContainer");
+    var loadingBar = document.getElementById("loadingBar");
+
+    var buildUrl = "Build";
+    var config = {
+      dataUrl:         buildUrl + "/escape-road-city-2-v25022604.data.unityweb",
+      frameworkUrl:    buildUrl + "/escape-road-city-2-v25022604.framework.js.unityweb",
+      codeUrl:         buildUrl + "/escape-road-city-2-v25022604.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "azgames.io",
+      productName: "Tung Sahur Horror",
+      productVersion: "25051505",
+      pubId: "",
+      gameId: "tung-sahur-horror",
+      enableMoreGame: "yes",
+      enablePromotion: true,
+      eventLog: false
+    };
+
+    function onResize() {
+      var w = window.innerWidth;
+      var h = window.innerHeight;
+      var r = 540 / 960;
+      if (w * r > h) w = Math.ceil(h / r);
+      h = Math.floor(w * r);
+      container.style.width  = canvas.style.width  = w + "px";
+      container.style.height = canvas.style.height = h + "px";
+      container.style.top  = Math.floor((window.innerHeight - h) / 2) + "px";
+      container.style.left = Math.floor((window.innerWidth  - w) / 2) + "px";
+    }
+    onResize();
+    window.addEventListener("resize", onResize);
+
+    var script = document.createElement("script");
+    script.src = buildUrl + "/escape-road-city-2-v25022604.loader.js";
+    script.onload = function() {
+      createUnityInstance(canvas, config, function(progress) {
+        document.getElementById("pct").innerText = Math.round(progress * 100) + "%";
+      }).then(function(instance) {
+        window.unityInstance = instance;
+        setTimeout(function() {
+          loadingBar.style.display = "none";
+          container.style.display = "block";
+          window.focus();
+        }, 2000);
+      }).catch(function(msg) {
+        alert(msg);
+      });
+    };
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>

@@ -1,167 +1,219 @@
 
-
 <!-- Ultimate Game Stash file--> 
 <!-- For the regularly updating doc go to https://docs.google.com/document/d/1_FmH3BlSBQI7FGgAQL59-ZPe8eCxs35wel6JUyVaG8Q/ -->
 
-
-
-<!DOCTYPE html>
 <html lang="en-us">
-
+<base href="https://cdn.jsdelivr.net/gh/bubbls/UGS-Assets@119b99a76c1614bf323a56dc59492a6420f05bc2/megachess/">
 <head>
-	<meta charset="utf-8">
-  <meta name="robots" content="noindex,nofollow" />
-	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-	<title>Top Speed Racing 3d - topVAZ</title>
-	<link rel="shortcut icon" href="TemplateData/favicon.ico">
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/bubbls/UGS-Assets@030a579edb1e14c9e4692e95b390519583644a2d/UCDS%20other%20version/TemplateData/style.css">
-  <script type="text/javascript" src="/cloak.js"></script>
-<meta name="robots" content="noindex,nofollow" />
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title>Megachess</title>
+  <style>
+    html,
+    body {
+      background: #000;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      padding: 0;
+      margin: 0;
+    }
+
+    div#gameContainer {
+      background: transparent !important;
+      position: absolute;
+    }
+
+    div#gameContainer canvas {
+      position: absolute;
+    }
+
+    div#gameContainer canvas[data-pixel-art="true"] {
+      position: absolute;
+      image-rendering: optimizeSpeed;
+      image-rendering: -webkit-crisp-edges;
+      image-rendering: -moz-crisp-edges;
+      image-rendering: -o-crisp-edges;
+      image-rendering: crisp-edges;
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: optimize-contrast;
+      image-rendering: pixelated;
+      -ms-interpolation-mode: nearest-neighbor;
+    }
+  </style>
 </head>
 
 <body>
-	<div id="unity-container" class="unity-desktop">
-		<canvas id="unity-canvas" width=900 height=600></canvas>
-		<div id="unity-loading-bar">
-			<div id="unity-logo">
-				<div id="unity-text-progress"></div>
-			</div>
-			<div id="unity-progress-bar-empty">
-				<div id="unity-progress-bar-full"></div>
-			</div>
-		</div>
-		<div id="unity-warning"> </div>
-		<!--       <div id="unity-footer">
-        <div id="unity-webgl-logo"></div>
-        <div id="unity-fullscreen-button"></div>
-        <div id="unity-build-title">Top Speed Racing 3d</div>
-      </div> -->
-	</div>
-	<script>
-		var container = document.querySelector("#unity-container");
+  <div id="gameContainer">
+    <canvas id="unity-canvas" data-pixel-art=""></canvas>
+    <div id="loading-text" style="color: white; font-family: sans-serif; text-align: center; margin-top: 1em;">LOADING...</div>
+    <script src="Build/Web.loader.js"></script>
+<script>
+  if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+    var meta = document.createElement('meta');
+    meta.name = 'viewport';
+    meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
+    document.getElementsByTagName('head')[0].appendChild(meta);
+  }
+  const loadingText = document.querySelector("#loading-text");
+  let totalBytes = 0;
+  let loadedBytes = 0;
+
+  function formatSize(bytes) {
+    if (bytes > 1024 * 1024 * 1024) {
+      return (bytes / (1024 * 1024 * 1024)).toFixed(2) + " GB";
+    } else if (bytes > 1024 * 1024) {
+      return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+    } else if (bytes > 1024) {
+      return (bytes / 1024).toFixed(2) + " KB";
+    } else {
+      return bytes + " B";
+    }
+  }
+
+  async function getSize(url) {
+    try {
+      const res = await fetch(url, { method: "HEAD" });
+      return parseInt(res.headers.get("Content-Length") || "0", 10);
+    } catch {
+      return 0;
+    }
+  }
+
+  async function fetchPart(url) {
+    const response = await fetch(url);
+    if (!response.body) {
+      const ab = await response.arrayBuffer();
+      loadedBytes += ab.byteLength;
+      loadingText.textContent = `LOADING... ${formatSize(loadedBytes)} / ${formatSize(totalBytes)}`;
+      return new Uint8Array(ab);
+    }
+    const reader = response.body.getReader();
+    const chunks = [];
+    let received = 0;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      received += value.length;
+      loadedBytes += value.length;
+      chunks.push(value);
+      const doneText = formatSize(loadedBytes);
+      const totalText = formatSize(totalBytes);
+      const percent = totalBytes > 0 ? ((loadedBytes / totalBytes) * 100).toFixed(1) : "?";
+      loadingText.textContent = `LOADING... ${doneText} / ${totalText} (${percent}%)`;
+    }
+    const full = new Uint8Array(received);
+    let offset = 0;
+    for (let chunk of chunks) {
+      full.set(chunk, offset);
+      offset += chunk.length;
+    }
+    return full;
+  }
+
+  // simplified: no brotli check
+  async function mergeParts(parts, mimeType) {
+    const buffers = await Promise.all(parts.map(fetchPart));
+    const totalLen = buffers.reduce((s, b) => s + b.length, 0);
+    const concatenated = new Uint8Array(totalLen);
+    let off = 0;
+    for (let b of buffers) {
+      concatenated.set(b, off);
+      off += b.length;
+    }
+    return URL.createObjectURL(new Blob([concatenated], { type: mimeType || undefined }));
+  }
+
+  function getParts(file, count) {
+    let parts = [];
+    for (let i = 1; i <= count; i++) {
+      parts.push(file + ".part" + i);
+    }
+    return parts;
+  }
+
+  (async () => {
+    try {
+      const dataParts = getParts("Build/Web.data", 2);
+      const wasmParts = getParts("Build/Web.wasm", 2);
+      const allParts = [...dataParts, ...wasmParts, "Build/Web.framework.js"];
+      const sizes = await Promise.all(allParts.map(getSize));
+      totalBytes = sizes.reduce((a, b) => a + b, 0);
+
+      const [dataUrl, wasmUrl, frameworkUrl] = await Promise.all([
+        mergeParts(dataParts),
+        mergeParts(wasmParts),
+        mergeParts(["Build/Web.framework.js"], 'application/javascript')
+      ]);
+
       var canvas = document.querySelector("#unity-canvas");
-      var textProgress = document.querySelector("#unity-text-progress");
-      var loadingBar = document.querySelector("#unity-loading-bar");
-      var progressBarFull = document.querySelector("#unity-progress-bar-full");
-      var progressBarEmpty = document.querySelector("#unity-progress-bar-empty");
-      // var fullscreenButton = document.querySelector("#unity-fullscreen-button");
-      var warningBanner = document.querySelector("#unity-warning");
+      var scaleToFit = true;
 
-      // Shows a temporary message banner/ribbon for a few seconds, or
-      // a permanent error message on top of the canvas if type=='error'.
-      // If type=='warning', a yellow highlight color is used.
-      // Modify or remove this function to customize the visually presented
-      // way that non-critical warnings and error messages are presented to the
-      // user.
-      function unityShowBanner(msg, type) {
-        function updateBannerVisibility() {
-          warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
+      function onResize() {
+        var container = canvas.parentElement;
+        var w, h;
+        if (scaleToFit) {
+          w = window.innerWidth;
+          h = window.innerHeight;
+          var r = 540 / 960;
+          if (w * r > window.innerHeight) {
+            w = Math.min(w, Math.ceil(h / r));
+          }
+          h = Math.floor(w * r);
+        } else {
+          w = 960;
+          h = 540;
         }
-        var div = document.createElement('div');
-        div.innerHTML = msg;
-        warningBanner.appendChild(div);
-        if (type == 'error') div.style = 'background: red; padding: 10px;';
-        else {
-          if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
-          setTimeout(function() {
-            warningBanner.removeChild(div);
-            updateBannerVisibility();
-          }, 5000);
-        }
-        updateBannerVisibility();
+        container.style.width = canvas.style.width = w + "px";
+        container.style.height = canvas.style.height = h + "px";
+        container.style.top = Math.floor((window.innerHeight - h) / 2) + "px";
+        container.style.left = Math.floor((window.innerWidth - w) / 2) + "px";
+        window.focus();
       }
+      window.addEventListener('resize', onResize);
+      onResize();
 
-      var buildUrl = "";
-      var loaderUrl = buildUrl + "https://rawcdn.githack.com/bubbls/UGS-Assets/030a579edb1e14c9e4692e95b390519583644a2d/UCDS%20other%20version/Build/TopSpeedRacing_n1.loader.js";
-      var config = {
-        dataUrl: buildUrl + "https://rawcdn.githack.com/bubbls/UGS-Assets/030a579edb1e14c9e4692e95b390519583644a2d/UCDS%20other%20version/Build/TopSpeedRacing_n1.data.unityweb",
-        frameworkUrl: buildUrl + "https://rawcdn.githack.com/bubbls/UGS-Assets/030a579edb1e14c9e4692e95b390519583644a2d/UCDS%20other%20version/Build/TopSpeedRacing_n1.framework.js.unityweb",
-        codeUrl: buildUrl + "https://rawcdn.githack.com/bubbls/UGS-Assets/030a579edb1e14c9e4692e95b390519583644a2d/UCDS%20other%20version/Build/TopSpeedRacing_n1.wasm.unityweb",
-        streamingAssetsUrl: "StreamingAssets",
-        companyName: "Top Speed Racing 3d 2",
-        productName: "Top Speed Racing 3d",
-        productVersion: "1.0",
-        showBanner: unityShowBanner,
-      };
-
-      // By default Unity keeps WebGL canvas render target size matched with
-      // the DOM size of the canvas element (scaled by window.devicePixelRatio)
-      // Set this to false if you want to decouple this synchronization from
-      // happening inside the engine, and you would instead like to size up
-      // the canvas DOM size and WebGL render target sizes yourself.
-      // config.matchWebGLToCanvasSize = false;
-
-      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-        // Mobile device style: fill the whole browser client area with the game canvas:
-
-        var meta = document.createElement('meta');
-        meta.name = 'viewport';
-        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
-        document.getElementsByTagName('head')[0].appendChild(meta);
-        container.className = "unity-mobile";
-
-        // To lower canvas resolution on mobile devices to gain some
-        // performance, uncomment the following line:
-        // config.devicePixelRatio = 1;
-
-        canvas.style.width = window.innerWidth + 'px';
-        canvas.style.height = window.innerHeight + 'px';
-
-        // unityShowBanner('WebGL builds are not supported on mobile devices.');
-      } else {
-        // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
-
-        canvas.style.width = window.innerWidth + 'px';
-        canvas.style.height = window.innerHeight + 'px';
-        // canvas.style.width = "900px";
-        // canvas.style.height = "600px";
-      }
-
-      window.addEventListener('resize', function() {
-      setTimeout(function() {
-        canvas.style.width = window.innerWidth + 'px';
-        canvas.style.height = window.innerHeight + 'px';
-      }, 1000);
-      }, false);
-
-      loadingBar.style.display = "block";
-
-       var showLoadingBar = false;
-
-      if(!showLoadingBar)
-        progressBarEmpty.style.display = "none";
-
-
-      const rootPath = 'TemplateData';
-
-      var script = document.createElement("script");
-      script.src = loaderUrl;
-      script.onload = () => {
-        createUnityInstance(canvas, config, (progress) => {
-        if(progress>= 0.9 && progress<1)
-        {
-            textProgress.innerHTML = '100% - Running, Wait..' +' <img src="' + rootPath + '/gears.gif" class="spinner" width="90" height="90" align = center float :none; />';
-            progressBarEmpty.style.display = "none";        }
-        else
-        {
-            textProgress.innerHTML = 'Loading - ' + Math.floor(progress * 100) + '%' + ' <img src="' + rootPath + '/gears.gif" class="spinner" width="90" height="90" align = center float :none; />';
-        }
-
-        if(showLoadingBar)
-        progressBarFull.style.width = 100 * progress + "%";
-      
-        }).then((unityInstance) => {
-          loadingBar.style.display = "none";
-          textProgress.style.display = "none";
-          // fullscreenButton.onclick = () => {
-          //   unityInstance.SetFullscreen(1);
-          // };
-        }).catch((message) => {
-          alert(message);
+      await (async function waitForLoader() {
+        if (typeof createUnityInstance === 'function') return;
+        await new Promise(resolve => {
+          const check = setInterval(() => {
+            if (typeof createUnityInstance === 'function') {
+              clearInterval(check);
+              resolve();
+            }
+          }, 50);
         });
+      })();
+
+      const config = {
+        dataUrl: dataUrl,
+        frameworkUrl: frameworkUrl,
+        codeUrl: wasmUrl,
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "",
+        productName: "",
+        productVersion: ""
       };
-      document.body.appendChild(script);
-	</script>
+
+      createUnityInstance(canvas, config, function(progress) {
+        const percent = Math.round(progress * 100);
+        loadingText.textContent = `LOADING... ${percent}%`;
+      }).then(function(unityInstance) {
+        loadingText.remove();
+      }).catch(function(message) {
+        loadingText.textContent = 'Failed to start Unity: ' + message;
+        console.error(message);
+      });
+    } catch (err) {
+      loadingText.textContent = 'ERROR: ' + (err.message || err);
+      console.error(err);
+    }
+  })();
+</script>
+
+
+
+  </div>
 </body>
 
 </html>

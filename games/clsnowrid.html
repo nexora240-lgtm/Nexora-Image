@@ -6,55 +6,66 @@
 
 
 
+
 <html>
-
+<base href="https://cdn.jsdelivr.net/gh/bubbls/UGS-Assets@main/grow-your-garden/">
 <head>
-	<base href="https://cdn.jsdelivr.net/gh/genizy/polytrack@main/">
-	<script>
-		window.jkdfgnjkndfg = document.querySelector('base').href;
-		fetch("simulation_worker.bundle.js").then(res => res.text()).then(text => {
-			const blob = new Blob([text.replaceAll("replacethisplease", window.jkdfgnjkndfg)], { type: 'application/javascript' });
-			window.simulationworker = URL.createObjectURL(blob);
-		});
-		const ogworker = window.Worker;
-		window.Worker = function (scripturl, options) {
-			if (typeof scripturl === 'string' && scripturl.toLowerCase() === "simulation_worker.bundle.js") {
-				scripturl = window.simulationworker;
-			}
-			return new ogworker(scripturl, options);
-		};
-		window.Worker.prototype = ogworker.prototype;
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style type="text/css">
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: black;
+    }
 
-		const ogfetch = window.fetch;
-		window.fetch = async function (input, init) {
-			if (typeof input === "string") {
-				input = input.replace("vps.kodub.com:43273", "vpskodub.tmena1565.workers.dev");
-			} else if (input instanceof Request) {
-				const newUrl = input.url.replace("vps.kodub.com:43273", "vpskodub.tmena1565.workers.dev");
-				input = new Request(newUrl, input);
-			}
-			return ogfetch(input, init);
-		};
-
-		const ogxml = XMLHttpRequest.prototype.open;
-		XMLHttpRequest.prototype.open = function (method, url, ...rest) {
-			if (typeof url === "string") {
-				url = url.replace("vps.kodub.com:43273", "vpskodub.tmena1565.workers.dev");
-			}
-			return ogxml.call(this, method, url, ...rest);
-		};
-	</script>
-	<link rel="manifest" href="manifest.json" />
-	<meta name="viewport"
-		content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
+    canvas {
+      display: block;
+      border: none;
+      background-image: url("loading.png");
+      background-size: cover;
+      background-position: center;
+      margin: 0 auto;
+    }
+  </style>
 </head>
 
 <body>
-	<canvas id="screen"></canvas>
-	<div id="ui"></div>
-	<div id="transition-layer"></div>
+  <canvas oncontextmenu="return false;" id="canvas" tabindex="-1"></canvas>
+  <script>
+    const canvas = document.getElementById('canvas');
 
-	<script type="module" src="main.bundle.js" defer></script>
+    // Maintain aspect ratio (1280x720) while filling screen
+    function resizeCanvas() {
+      const aspect = 1280 / 720;
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+
+      if (width / height > aspect) {
+        width = height * aspect;
+      } else {
+        height = width / aspect;
+      }
+
+      canvas.style.width = width + "px";
+      canvas.style.height = height + "px";
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    window.onload = window.onclick = function() {
+      window.focus();
+    };
+
+    var Module = {
+      print: function() {},
+      printErr: function() {},
+      canvas: canvas
+    };
+  </script>
+  <script src="grow.js"></script>
 </body>
-
 </html>

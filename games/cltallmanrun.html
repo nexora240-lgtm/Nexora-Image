@@ -1,11 +1,8 @@
-<!-- Ultimate Game Stash file--> 
-<!-- For the regularly updating doc go to https://docs.google.com/document/d/1_FmH3BlSBQI7FGgAQL59-ZPe8eCxs35wel6JUyVaG8Q/ -->
-
 <!DOCTYPE html>
 <html lang="en-us">
 
 <head>
-  <base href="https://rawcdn.githack.com/bubbls/youtube-playables/8b29ce29cd86c8fb4f46fa5b63d3a0f4f32c5d4e/tall-man-run/">
+  <base href="https://cdn.jsdelivr.net/gh/bubbls/youtube-playables@main/tall-man-run/">
   <meta charset="UTF-8">
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,7 +10,37 @@
 
   <title>YT Game Wrapper WebGL Template</title>
   <link rel="stylesheet" href="TemplateData/style.css" nonce="cTHJ_ULTR6uitQeBe6T1eA">
-  <script src="https://rawcdn.githack.com/bubbls/youtube-playables/main/ytgame.js" nonce="cTHJ_ULTR6uitQeBe6T1eA"></script>
+  <script nonce="cTHJ_ULTR6uitQeBe6T1eA">
+if (!window.ytgame) {
+  window.ytgame = {
+    SDK_VERSION: "standalone",
+    IN_PLAYABLES_ENV: false,
+    SdkError: function (t) { this.errorType = t; this.message = ""; },
+    SdkErrorType: { UNDEFINED: 0, GAMEAPI_UNDEFINED: 1 },
+    game: {
+      firstFrameReady: function () {},
+      gameReady: function () {},
+      loadData: function () { return Promise.resolve(localStorage.getItem("tall-man-run-save") || ""); },
+      saveData: function (data) { localStorage.setItem("tall-man-run-save", data); return Promise.resolve(); }
+    },
+    engagement: { sendScore: function () { return Promise.resolve(); } },
+    ads: {
+      requestAd: function () { return Promise.resolve(3); },
+      requestInterstitialAd: function () { return Promise.resolve(); },
+      AdResult: { UNKNOWN: 0, SHOWED: 1, REJECTED: 3, DISMISSED: 2 }
+    },
+    health: { logError: function () {}, logWarning: function () {} },
+    system: {
+      getLanguage: function () { return Promise.resolve("en"); },
+      isAudioEnabled: function () { return true; },
+      onAudioEnabledChange: function () { return function () {}; },
+      onPause: function () { return function () {}; },
+      onResume: function () { return function () {}; }
+    }
+  };
+  window.ytgamehelper = { myConsoleLog: function () {} };
+}
+</script>
 </head>
 
 <body>
@@ -28,7 +55,7 @@
     <div id="unity-warning"> </div>
   </div>
 
-  <script src="unarchiver.min.js" nonce="cTHJ_ULTR6uitQeBe6T1eA"></script>
+  <script src="unarchiver2.min.js" nonce="cTHJ_ULTR6uitQeBe6T1eA"></script>
   <script nonce="cTHJ_ULTR6uitQeBe6T1eA">
     var container = document.querySelector("#unity-container");
     var canvas = document.querySelector("#unity-canvas");

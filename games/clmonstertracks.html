@@ -1,31 +1,46 @@
-<!-- Ultimate Game Stash file--> 
-<!-- For the regularly updating doc go to https://docs.google.com/document/d/1_FmH3BlSBQI7FGgAQL59-ZPe8eCxs35wel6JUyVaG8Q/ -->
-<!-- made by genizy -->
-
 <!DOCTYPE html>
-<html lang="en-us">
-
+<html>
 <head>
-  <meta charset="utf-8">
-  <title>Monster Tracks</title>
-  <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/genizy/google-class@23207b238c7c587d12da3cac4233366120ea47c0/monster-tracks/Jump_Gamemonetize.js"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/genizy/google-class/monster-tracks/webapp/fancade.css">
+  <meta charset="UTF-8">
+  <title>Planet Life</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #000; }
+    iframe { width: 100vw; height: 100vh; border: none; display: block; }
+    #loading { color: #fff; font-family: monospace; font-size: 16px; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+  </style>
 </head>
-
 <body>
-  <div id="canvas_border">
-    <div id="play_content" class="middle center">
-      <div class="box">
-        <img src="https://cdn.jsdelivr.net/gh/genizy/google-class/monster-tracks/webapp/cover.jpg" class="cover">
-        <p class="title">Monster Tracks</p>
-        <p class="author">TGC</p>
-      </div>
-      <progress id="progress" class="loading" value="0" max="100"></progress>
-    </div>
-    <canvas class="emscripten" id="canvas" tabindex="-1"></canvas>
-  </div>
-  <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/genizy/google-class/monster-tracks/webapp/source_min.js" crossorigin="anonymous"></script>
-  <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/genizy/google-class/monster-tracks/webapp/index.js" crossorigin="anonymous"></script>
-</body>
+  <div id="loading">Loading Planet Life... Ripped by airbender~UGS</div>
+  <iframe id="game" sandbox="allow-scripts allow-pointer-lock allow-forms"></iframe>
 
+  <script>
+    const REPO = 'AZURE2077/Planet-Life-Rip';
+    const BRANCHES = ['main', 'master'];
+
+    async function tryFetch(branch) {
+      const cdnBase = `https://cdn.jsdelivr.net/gh/${REPO}@${branch}/`;
+      const response = await fetch(cdnBase + 'index.html');
+      if (!response.ok) throw new Error(`Branch "${branch}" failed: ${response.status}`);
+      let html = await response.text();
+      html = html.replace('<head>', `<head><base href="${cdnBase}">`);
+      return html;
+    }
+
+    (async () => {
+      for (const branch of BRANCHES) {
+        try {
+          const html = await tryFetch(branch);
+          const iframe = document.getElementById('game');
+          iframe.srcdoc = html;
+          iframe.onload = () => document.getElementById('loading').style.display = 'none';
+          return;
+        } catch(error) {
+          console.warn(error.message);
+        }
+      }
+      document.getElementById('loading').textContent = 'Could not load game.';
+    })();
+  </script>
+</body>
 </html>
